@@ -1,1 +1,1 @@
-Welcome to the cognitive-services-containers-samples wiki!
+[Troubleshooting](https://github.com/Azure-Samples/cognitive-services-containers-samples/wiki/Troubleshooting)
