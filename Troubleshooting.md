@@ -11,13 +11,13 @@ In this case, Docker recommends [Changing which network address ranges Docker ch
 When run behind a proxy, the containers may fail to connect with the billing endpoint. To avoid this, you can provide your proxy information in the form of environmental variables or runtime arguments when creating a container:
 #### Proxy Settings As Environmental Variables
 ```bash
-docker run --rm -it -p 5000:5000 -e HTTP_PROXY=http://myproxy:8080 containerpreview.azurecr.io/microsoft/cognitive-services-sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>
+docker run --rm -it -p 5000:5000 -e HTTP_PROXY=http://myproxy:8080 mcr.microsoft.com/azure-cognitive-services/sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>
 ```
 Or, if your proxy requires credentials, they can be provided with `HTTP_PROXY_CREDS`
 ```bash
-docker run --rm -it -p 5000:5000 -e HTTP_PROXY=http://myproxy:8080 -e HTTP_PROXY_CREDS=username:password containerpreview.azurecr.io/microsoft/cognitive-services-sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>
+docker run --rm -it -p 5000:5000 -e HTTP_PROXY=http://myproxy:8080 -e HTTP_PROXY_CREDS=username:password mcr.microsoft.com/azure-cognitive-services/sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>
 ```
 #### Proxy Settings As Runtime Arguments
 ```bash
-docker run --rm -it -p 5000:5000 containerpreview.azurecr.io/microsoft/cognitive-services-sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>  HTTP_PROXY=http://myproxy:8080 HTTP_PROXY_CREDS=username:password
+docker run --rm -it -p 5000:5000 mcr.microsoft.com/azure-cognitive-services/sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>  HTTP_PROXY=http://myproxy:8080 HTTP_PROXY_CREDS=username:password
 ```
