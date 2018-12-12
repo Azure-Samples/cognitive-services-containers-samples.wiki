@@ -4,7 +4,7 @@ Having trouble? Hopefully the following will help:
 In a corporate network, proxies and custom DNS servers can interfere with normal operation of containers.
 
 ### Running with a custom DNS server
-When a Docker chooses an IP address range for a container, it may choose a range that includes your custom DNS server. This means requests to that server will be trapped in the container's local network, preventing outbound HTTP traffic.
+When Docker chooses an IP address range for a container, it may choose a range that includes your custom DNS server. This means requests to that server will be trapped in the container's local network, preventing outbound HTTP traffic.
 In this case, Docker recommends [Changing which network address ranges Docker chooses](https://success.docker.com/article/how-do-i-influence-which-network-address-ranges-docker-chooses-during-a-docker-network-create).
 
 ### Running behind a Proxy
