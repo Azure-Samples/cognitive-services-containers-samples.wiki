@@ -1,5 +1,16 @@
 Having trouble? Hopefully the following will help:
 
+- [Using Cognitive Service containers in a corporate network](#Using-Cognitive-Service-containers-in-a-corporate-network)
+  - [Running with a custom DNS server](#Running-with-a-custom-DNS-server)
+  - [Running behind a Proxy](#Running-behind-a-Proxy)
+    - [Proxy Settings As Environmental Variables](#Proxy-Settings-As-Environmental-Variables)
+    - [Proxy Settings As Runtime Arguments](#Proxy-Settings-As-Runtime-Arguments)
+- [Pod Status Stuck On "ImagePullBackoff"](#Pod-Status-Stuck-On-"ImagePullBackoff")
+  - [Registry Secret Does Not Exist](#Registry-Secret-Does-Not-Exist)
+  - [Registry Secret is in the Wrong Namespace](#Registry-Secret-is-in-the-Wrong-Namespace)
+  - [Deployment Doesn’t Reference the Correct Secret](#Deployment-Doesn’t-Reference-the-Correct-Secret)
+
+
 ## Using Cognitive Service containers in a corporate network
 In a corporate network, proxies and custom DNS servers can interfere with normal operation of containers.
 
@@ -27,7 +38,7 @@ If `kubectl get pods` shows a pod with status 'ImagePullBackoff', it is likely d
 
 There are multiple possible causes and solutions:
 
-#### Registry Secret Does Not Exist
+### Registry Secret Does Not Exist
 If your registry credentials are stored in an Azure KeyVault, you can use to [this script](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/add-registry-secret.ps1) to create your registry secrets
 
 Otherwise, use the following command to create your secrets
@@ -38,7 +49,7 @@ Otherwise, use the following command to create your secrets
 
 Make sure this `$SecretName` is mirrored in your [deployment values)(https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/language-understanding/helm-demo/values.yaml) file.
 
-#### Registry Secret is in the Wrong Namespace
+### Registry Secret is in the Wrong Namespace
 Registry secrets must be created in the same namespace that they are used.
 To check if your registry secrets are in the expected namespace, use:
 
@@ -46,7 +57,7 @@ To check if your registry secrets are in the expected namespace, use:
 kubectl get secrets --namespace <namespace>
 ```
 
-#### Deployment Doesn’t Reference the Correct Secret
+### Deployment Doesn’t Reference the Correct Secret
 The name of your registry secret must be the same as the name defined in your [values.yaml](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/language-understanding/helm-demo/values.yaml) file.
  
 To check the name of your existing secret(s), run
