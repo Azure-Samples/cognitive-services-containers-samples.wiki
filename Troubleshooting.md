@@ -10,7 +10,6 @@ Having trouble? Hopefully the following will help:
   - [Registry Secret is in the Wrong Namespace](#Registry-Secret-is-in-the-Wrong-Namespace)
   - [Deployment Doesn’t Reference the Correct Secret](#Deployment-Doesn’t-Reference-the-Correct-Secret)
 
-
 ## Using Cognitive Service containers in a corporate network
 In a corporate network, proxies and custom DNS servers can interfere with normal operation of containers.
 
@@ -41,11 +40,11 @@ To verify this, run `kubectl logs <pod>` and look for a message referencing fail
 There are multiple possible causes and solutions:
 
 ### Registry Secret Does Not Exist
-If your registry credentials are stored in an Azure KeyVault, you can use to [this script](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/add-registry-secret.ps1) to create your registry secrets
-
-Otherwise, use the following command to create your secrets
+If your registry credentials are stored in an Azure KeyVault, you can use to [this script](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/add-registry-secret.ps1) to create your registry secrets. Otherwise, use the following command to create your secrets
     
-```kubectl create secret docker-registry $SecretName --docker-server=$Registry --docker-email=$Email --docker-username=$id --docker-password=$token --namespace $Namespace```
+```bash
+kubectl create secret docker-registry $SecretName --docker-server=$Registry --docker-email=$Email --docker-username=$id --docker-password=$token --namespace $Namespace
+```
 
 > (Note, for best security practice it is recommended to execute this such that your tokens are not persisted on disk or output to the console)
 
@@ -55,7 +54,7 @@ Make sure this `$SecretName` is mirrored in your [deployment values)(https://git
 Registry secrets must be created in the same namespace that they are used.
 To check if your registry secrets are in the expected namespace, use:
 
-```
+```bash
 kubectl get secrets --namespace <namespace>
 ```
 
@@ -64,6 +63,6 @@ The name of your registry secret must be the same as the name defined in your [v
  
 To check the name of your existing secret(s), run
 
-```
+```bash
 kubectl get secrets --namespace <namespace>
 ```
