@@ -36,6 +36,8 @@ docker run --rm -it -p 5000:5000 mcr.microsoft.com/azure-cognitive-services/sent
 ## Pod Status Stuck On "ImagePullBackoff"
 If `kubectl get pods` shows a pod with status 'ImagePullBackoff', it is likely due to the cluster lacking necessary credentials to authenticate with the container image registry.
 
+To verify this, run `kubectl logs <pod>` and look for a message referencing failed failed authorization or authentication with the registry.
+
 There are multiple possible causes and solutions:
 
 ### Registry Secret Does Not Exist
