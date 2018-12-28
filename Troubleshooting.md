@@ -21,3 +21,36 @@ docker run --rm -it -p 5000:5000 -e HTTP_PROXY=http://myproxy:8080 -e HTTP_PROXY
 ```bash
 docker run --rm -it -p 5000:5000 mcr.microsoft.com/azure-cognitive-services/sentiment:latest Eula=accept ApiKey=<apikey> Billing=<endpoint>  HTTP_PROXY=http://myproxy:8080 HTTP_PROXY_CREDS=username:password
 ```
+
+## Pod Status Stuck On "ImagePullBackoff"
+If `kubectl get pods` shows a pod with status 'ImagePullBackoff', it is likely due to the cluster lacking necessary credentials to authenticate with the container image registry.
+
+There are multiple possible causes and solutions:
+
+#### Registry Secret Does Not Exist
+If your registry credentials are stored in an Azure KeyVault, you can use to [this script](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/add-registry-secret.ps1) to create your registry secrets
+
+Otherwise, use the following command to create your secrets
+    
+```kubectl create secret docker-registry $SecretName --docker-server=$Registry --docker-email=$Email --docker-username=$id --docker-password=$token --namespace $Namespace```
+
+> (Note, for best security practice it is recommended to execute this such that your tokens are not persisted on disk or output to the console)
+
+Make sure this `$SecretName` is mirrored in your [deployment values)(https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/language-understanding/helm-demo/values.yaml) file.
+
+#### Registry Secret is in the Wrong Namespace
+Registry secrets must be created in the same namespace that they are used.
+To check if your registry secrets are in the expected namespace, use:
+
+```
+kubectl get secrets --namespace <namespace>
+```
+
+#### Deployment Doesn’t Reference the Correct Secret
+The name of your registry secret must be the same as the name defined in your [values.yaml](https://github.com/Azure-Samples/cognitive-services-containers-samples/blob/master/Kubernetes/language-understanding/helm-demo/values.yaml) file.
+ 
+To check the name of your existing secret(s), run
+
+```
+kubectl get secrets --namespace <namespace>
+```
